@@ -146,7 +146,7 @@ def validate():
             for target in re.findall(r"\[[^\]]+\]\(([^ )#]+)(?:#[^ )]+)?\)", document.read_text(encoding="utf-8")):
                 if "://" not in target and not (document.parent / target).is_file():
                     raise ValueError(f"Broken reference in {file}: {target}")
-    print(f"Validated skill metadata, {len(files)} release files, eight integrations, four adapters and Markdown links.")
+    print(f"Validated skill metadata, {len(files)} release files, eight integrations, {len(HOSTS)} adapters and Markdown links.")
 
 
 def run(args):

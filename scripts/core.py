@@ -8,7 +8,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSTS = ("claude-code", "cursor", "codex", "gemini")
+HOSTS = ("claude-code", "cursor", "codex", "antigravity", "gemini")
 NAME = "frontend-master"
 
 
@@ -41,7 +41,10 @@ def host(name):
 def locations(name, project, scope):
     adapter = host(name)
     base = Path.home() if scope == "user" else project
-    skills = base / adapter["skills"]
+    skill_directory = adapter["skills"]
+    if scope == "user":
+        skill_directory = adapter.get("user_skills", skill_directory)
+    skills = base / skill_directory
     config = base / adapter[f"{scope}_config"]
     if name == "codex" and scope == "user" and os.environ.get("CODEX_HOME"):
         config = Path(os.environ["CODEX_HOME"]) / "config.toml"

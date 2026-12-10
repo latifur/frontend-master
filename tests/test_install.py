@@ -32,8 +32,10 @@ class LifecycleTests(unittest.TestCase):
     def test_install_all_hosts_repeated_and_dry(self):
         for agent in HOSTS:
             with self.subTest(agent=agent):
-                flags = ("install", "--agent", agent, "--project", str(self.project))
-                dest = locations(agent, self.project, "project")[0] / "frontend-master"
+                project = self.project / agent
+                project.mkdir()
+                flags = ("install", "--agent", agent, "--project", str(project))
+                dest = locations(agent, project, "project")[0] / "frontend-master"
                 self.call(*flags)
                 self.assertFalse(dest.exists())
                 self.call(*flags, "--apply")
@@ -86,6 +88,20 @@ class LifecycleTests(unittest.TestCase):
         self.call("config", *flags, "serena")
         self.assertTrue((self.project / "custom-codex/config.toml").is_file())
         self.assertTrue((Path.home() / ".agents/skills/frontend-master/SKILL.md").is_file())
+
+    def test_antigravity_paths_and_serena_context(self):
+        flags = ("--agent", "antigravity", "--scope", "user", "--project", str(self.project), "--apply")
+        self.call("install", *flags)
+        self.call("config", *flags, "serena")
+        root = Path.home() / ".gemini/config"
+        self.assertTrue((root / "skills/frontend-master/SKILL.md").is_file())
+        config = json.loads((root / "mcp_config.json").read_text())
+        self.assertEqual(config["mcpServers"]["serena"]["args"],
+                         ["start-mcp-server", "--context", "antigravity", "--project-from-cwd"])
+        self.assertEqual(locations("antigravity", self.project, "project"),
+                         (self.project / ".agents/skills", self.project / ".agents/mcp_config.json"))
+        self.assertEqual(self.call("doctor", "--agent", "antigravity", "--project", str(self.project),
+                                   "--require", "frontend-master")[0], 0)
 
     def test_invalid_settings_are_preserved(self):
         dest = self.project / ".mcp.json"

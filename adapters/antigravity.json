@@ -1,0 +1,9 @@
+{
+  "skills": ".agents/skills",
+  "user_skills": ".gemini/config/skills",
+  "project_config": ".agents/mcp_config.json",
+  "user_config": ".gemini/config/mcp_config.json",
+  "table": "mcpServers",
+  "cli": "agy",
+  "context": "antigravity"
+}

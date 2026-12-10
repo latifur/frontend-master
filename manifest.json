@@ -2,6 +2,7 @@
   "LICENSE",
   "README.md",
   "SKILL.md",
+  "adapters/antigravity.json",
   "adapters/claude-code.json",
   "adapters/codex.json",
   "adapters/cursor.json",

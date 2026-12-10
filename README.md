@@ -4,13 +4,61 @@ A portable Agent Skill for building, refining and auditing frontend interfaces. 
 
 ## Quick start
 
-Use Python 3.11+ for the bundled utilities. The skill and installer use the standard library and can be installed offline. Examples run from the unpacked skill directory. On systems where Python is named `python3`, substitute that command.
+Use Python 3.11+ for the bundled utilities. The core skill can be installed offline. Recommended setup may download companion files. Run the examples from the unpacked skill directory. On systems where Python is named `python3`, substitute that command.
+
+Choose your agent below. The first command previews setup, the second applies it, and the third checks that the installed skill is readable. Reload the agent’s skill catalog or open a fresh session before invoking it.
+
+### Claude Code
+
+```sh
+python scripts/frontend_master.py setup --agent claude-code --scope user --mode recommended
+python scripts/frontend_master.py setup --agent claude-code --scope user --mode recommended --apply
+python scripts/frontend_master.py doctor --agent claude-code --require frontend-master
+```
+
+Invoke with `/frontend-master` in Claude Code. Check MCP connections with `/mcp`.
+
+### Codex
 
 ```sh
 python scripts/frontend_master.py setup --agent codex --scope user --mode recommended
 python scripts/frontend_master.py setup --agent codex --scope user --mode recommended --apply
 python scripts/frontend_master.py doctor --agent codex --require frontend-master
 ```
+
+Invoke with `$frontend-master` in Codex. Check active MCP tools with `/mcp` where supported.
+
+### Cursor
+
+```sh
+python scripts/frontend_master.py setup --agent cursor --scope user --mode recommended
+python scripts/frontend_master.py setup --agent cursor --scope user --mode recommended --apply
+python scripts/frontend_master.py doctor --agent cursor --require frontend-master
+```
+
+Select `frontend-master` from Cursor’s slash menu or ask for it by name. Check enabled tools in MCP settings.
+
+### Google Antigravity
+
+```sh
+python scripts/frontend_master.py setup --agent antigravity --scope user --mode recommended
+python scripts/frontend_master.py setup --agent antigravity --scope user --mode recommended --apply
+python scripts/frontend_master.py doctor --agent antigravity --require frontend-master
+```
+
+Invoke with `/frontend-master` in Antigravity App or CLI, or ask for it by name. Check **Customizations → Installed → MCP Servers** in the App or `/mcp` in the CLI.
+
+### Gemini CLI
+
+```sh
+python scripts/frontend_master.py setup --agent gemini --scope user --mode recommended
+python scripts/frontend_master.py setup --agent gemini --scope user --mode recommended --apply
+python scripts/frontend_master.py doctor --agent gemini --require frontend-master
+```
+
+Ask Gemini to use `frontend-master` and allow activation when prompted. Inspect discovery with `/skills list` and MCP tools with `/mcp desc`.
+
+### Recommended and Custom modes
 
 Recommended setup installs the core skill and selects Playwright MCP and Vercel Web Design Guidelines. It reuses discovered integrations in project and user scopes. If absent, it downloads the two Vercel skill files at a pinned revision and verifies their checksums. For Playwright, it uses the installed launcher or prepares a version-pinned npx launch when Node and npx are available. The host may fetch the package on first launch. Install a compatible browser if required by Playwright. Serena can help with existing codebases and CodeGraph can help with indexed projects. Enable them in Custom when relevant.
 
@@ -26,7 +74,7 @@ If setup sees a matching MCP entry under a different name, it preserves the conf
 
 Installation choices control setup. To opt out of using an integration in the current project, add `--disable ID` on setup, or edit the `disabled_integrations` list in `.frontend-master.json`. For example, `{"disabled_integrations":["playwright"]}` makes the skill use its browser QA fallback. This preference applies to frontend-master routing. The host continues to manage its own tools and skills.
 
-Supported agent IDs are `claude-code`, `cursor`, `codex` and `gemini`. Use `--scope project --project PATH` for one project, or `--scope user` for personal discovery. Reload the host's skill catalog or open a fresh session. The standalone `install` command provides offline core installation. For manual installation, unpack the release's frontend-master directory into the appropriate skill directory in the [compatibility table](references/compatibility.md).
+Custom setup accepts all agent IDs shown above. Use `--scope project --project PATH` for one project, or `--scope user` for personal discovery. The standalone `install` command provides offline core installation. For manual installation, unpack the release's frontend-master directory into the appropriate skill directory in the [compatibility table](references/compatibility.md).
 
 ## Use
 
@@ -39,7 +87,7 @@ In Codex, use `$frontend-master` for explicit selection. Check the [host-specifi
 
 ## Architecture and routing
 
-[SKILL.md](SKILL.md) is the canonical entry point. It links to scope classification, code exploration, design decisions, quality gates and persistent project context. The four adapter files select installation paths, config formats and Serena contexts. [The registry](references/integrations.json) records source, installation, trigger, capability, priority, dependencies, fallback and verification for each integration. [The release manifest](manifest.json) controls exactly which files get installed and packaged.
+[SKILL.md](SKILL.md) is the canonical entry point. It links to scope classification, code exploration, design decisions, quality gates and persistent project context. The adapter files select installation paths, config formats and Serena contexts. [The registry](references/integrations.json) records source, installation, trigger, capability, priority, dependencies, fallback and verification for each integration. [The release manifest](manifest.json) controls exactly which files get installed and packaged.
 
 | User need | Candidate |
 |---|---|
@@ -104,7 +152,7 @@ python -B -m unittest discover -s tests -v
 python -B scripts/frontend_master.py package dist/frontend-master.zip
 ```
 
-Validation checks skill metadata, referenced files, adapter output and registry completeness. Tests cover routing for small fixes, new components, dashboard redesigns, accessibility, missing servers and design-system precedence. The lifecycle tests use temporary installations for all four hosts, repeat installation, preserve settings and validate the release. Protocol tests use a local fixture server, including pagination, disconnect and timeout. These tests exercise infrastructure. A host session and a real browser supply separate behavioral evidence.
+Validation checks skill metadata, referenced files, adapter output and registry completeness. Tests cover routing for small fixes, new components, dashboard redesigns, accessibility, missing servers and design-system precedence. The lifecycle tests use temporary installations for all supported hosts, repeat installation, preserve settings and validate the release. Protocol tests use a local fixture server, including pagination, disconnect and timeout. These tests exercise infrastructure. A host session and a real browser supply separate behavioral evidence.
 
 To replay browser QA, run `python -m http.server 8000 --bind 127.0.0.1 --directory tests/fixtures` and open the loopback root in Playwright MCP. At 1440×900, 768×1024 and 390×844, search for “navbar” with the keyboard, then an unknown component using the button. Verify the found and empty results, tab order, responsive form direction and absence of horizontal overflow. Use the [QA guide](references/quality.md) for real project flows.
 
