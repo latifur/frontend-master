@@ -1,0 +1,8 @@
+{
+  "skills": ".cursor/skills",
+  "project_config": ".cursor/mcp.json",
+  "user_config": ".cursor/mcp.json",
+  "table": "mcpServers",
+  "cli": "cursor",
+  "context": "ide"
+}

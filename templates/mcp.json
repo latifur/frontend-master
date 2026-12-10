@@ -1,0 +1,25 @@
+{
+  "playwright": {
+    "command": "playwright-mcp",
+    "args": [
+      "--headless",
+      "--isolated"
+    ]
+  },
+  "codegraph": {
+    "command": "codegraph",
+    "args": [
+      "serve",
+      "--mcp"
+    ]
+  },
+  "serena": {
+    "command": "serena",
+    "args": [
+      "start-mcp-server",
+      "--context",
+      "{context}",
+      "--project-from-cwd"
+    ]
+  }
+}

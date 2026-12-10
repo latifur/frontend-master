@@ -1,0 +1,8 @@
+{
+  "skills": ".gemini/skills",
+  "project_config": ".gemini/settings.json",
+  "user_config": ".gemini/settings.json",
+  "table": "mcpServers",
+  "cli": "gemini",
+  "context": "ide"
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Frontend Master QA fixture</title>
+<style>
+* { box-sizing: border-box; }
+body { color: #172b39; background: #fff; font: 1rem/1.5 system-ui; margin: 0 auto; max-width: 64rem; padding: 2rem; }
+form { display: flex; align-items: end; gap: 1rem; }
+label { display: grid; gap: .25rem; }
+input, button { font: inherit; padding: .6rem; }
+input { max-width: 100%; min-width: 0; }
+button { color: white; background: #174764; border: 0; border-radius: .25rem; }
+:focus-visible { outline: 3px solid #a13b07; outline-offset: 3px; }
+@media (max-width: 38rem) { form { align-items: stretch; flex-direction: column; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Find a component</h1>
+<form>
+<label>Component name<input name="query" required></label>
+<button>Search</button>
+</form>
+<p role="status"></p>
+</main>
+<script>
+const form = document.querySelector('form');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const query = new FormData(form).get('query').trim().toLowerCase();
+  document.querySelector('[role=status]').textContent =
+    query === 'navbar' ? 'Found Navbar' : 'No matching components';
+});
+</script>
+</body>
+</html>

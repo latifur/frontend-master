@@ -1,0 +1,8 @@
+{
+  "skills": ".agents/skills",
+  "project_config": ".codex/config.toml",
+  "user_config": ".codex/config.toml",
+  "table": "mcp_servers",
+  "cli": "codex",
+  "context": "codex"
+}

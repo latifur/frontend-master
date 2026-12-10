@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Master"
+  short_description: "Build, refine, and verify frontend interfaces"
+  default_prompt: "Use $frontend-master to build and verify a responsive dashboard."

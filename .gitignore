@@ -1,0 +1,14 @@
+/.playwright-mcp/
+/dist/
+/.claude/
+/.cursor/
+/.codex/
+/.agents/
+/.gemini/
+/.codegraph/
+/.mcp.json
+/.frontend-master.json
+__pycache__/
+*.py[cod]
+.env
+.env.*

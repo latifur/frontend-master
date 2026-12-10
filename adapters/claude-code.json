@@ -1,0 +1,8 @@
+{
+  "skills": ".claude/skills",
+  "project_config": ".mcp.json",
+  "user_config": ".claude.json",
+  "table": "mcpServers",
+  "cli": "claude",
+  "context": "claude-code"
+}
